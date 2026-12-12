@@ -84,7 +84,6 @@
   width: clamp(8rem, 18vw, 15.5rem);
   height: clamp(8rem, 18vw, 15.5rem);
   object-fit: contain;
-  filter: brightness(0) invert(1);
 }
 
 .service-detail-content {

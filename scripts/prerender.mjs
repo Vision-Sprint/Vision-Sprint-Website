@@ -17,6 +17,10 @@ const routes = {
     title: 'Contact Vision Sprint',
     description: 'Contact Vision Sprint to discuss web development, mobile apps, UI/UX design, and business analysis for your organisation.',
   },
+  '/discovery-call': {
+    title: 'Book a Discovery Call | Vision Sprint',
+    description: 'Book a discovery call with Vision Sprint to discuss your website, mobile app, UI/UX, or business analysis project.',
+  },
 };
 
 function escapeHtml(value) {

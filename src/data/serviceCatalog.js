@@ -4,7 +4,7 @@ export const serviceGroups = [
     cards: [
       {
         slug: 'app-solution-migration',
-        icon: '/service--page-icons/migration-workflow-icon.png',
+        icon: '/service--page-icons/migration-workflow-icon.svg',
         title: 'App Solution Migration',
         description:
           'Move legacy systems to modern, secure digital infrastructure with zero business disruption.',
@@ -13,7 +13,7 @@ export const serviceGroups = [
       },
       {
         slug: 'website-web-app-development',
-        icon: '/service--page-icons/gears-icon.png',
+        icon: '/web-svgrepo-com.svg',
         title: 'Website & Web App Development',
         description:
           'Build web platforms that improve operations, engage users, and scale reliably.',
@@ -22,7 +22,7 @@ export const serviceGroups = [
       },
       {
         slug: 'user-experience-design',
-        icon: '/service--page-icons/brand-palette-icon.png',
+        icon: '/magic-stick-3-svgrepo-com.svg',
         title: 'User Experience (UX) Design',
         description:
           'Turn complex workflows into intuitive experiences that reduce friction and increase customer conversion.',
@@ -31,7 +31,7 @@ export const serviceGroups = [
       },
       {
         slug: 'mobile-app-development',
-        icon: '/service--page-icons/process-optimization-icon.png',
+        icon: '/phone-modern-svgrepo-com.svg',
         title: 'Mobile App Development',
         description:
           'Launch high-performing iOS and Android apps with speed, robust stability, and long-term support.',
@@ -40,7 +40,7 @@ export const serviceGroups = [
       },
       {
         slug: 'software-testing-maintenance',
-        icon: '/service--page-icons/shield-check-mark-icon.png',
+        icon: '/service--page-icons/shield-check-svgrepo-com.svg',
         title: 'Software Testing & Maintenance',
         description:
           'Keep your product secure and stable with thorough pre-launch QA, updates, and ongoing support.',
@@ -49,12 +49,21 @@ export const serviceGroups = [
       },
       {
         slug: 'automation',
-        icon: '/service--page-icons/bot-ai-and-digital-transformation-icon.png',
+        icon: '/service--page-icons/gears-icon.svg',
         title: 'Automation',
         description:
           'Connect your systems and automate repetitive tasks to improve productivity and reduce human error.',
         heroDescription:
           'Replace slow manual processes with smart, automated workflows that cut admin overhead and eliminate human error.',
+      },
+      {
+        slug: 'low-code-development',
+        icon: '/lightning-svgrepo-com.svg',
+        title: 'Low-/No-Code Development',
+        description:
+          'Build customised systems faster with practical low-code and no-code platforms that reduce cost and operational friction.',
+        heroDescription:
+          'Develop scalable, customised business systems quickly using the right low-code and no-code tools for your workflows.',
       },
     ],
   },
@@ -63,7 +72,7 @@ export const serviceGroups = [
     cards: [
       {
         slug: 'business-analysis-process-optimization',
-        icon: '/service--page-icons/process-optimization-icon.png',
+        icon: '/bulb-svgrepo-com.svg',
         title: 'Business Analysis & Process Optimization',
         description:
           'Identify operational bottlenecks and replace repetitive manual work with streamlined workflows.',
@@ -72,7 +81,7 @@ export const serviceGroups = [
       },
       {
         slug: 'ai-digital-transformation-consulting',
-        icon: '/service--page-icons/bot-ai-and-digital-transformation-icon.png',
+        icon: '/service--page-icons/bot-ai-and-digital-transformation-icon.svg',
         title: 'AI & Digital Transformation Consulting',
         description:
           'Map out practical AI and software roadmaps that cut overhead and accelerate new revenue channels.',
@@ -81,7 +90,7 @@ export const serviceGroups = [
       },
       {
         slug: 'tech-ai-implementation',
-        icon: '/service--page-icons/cpu-icon-for-tech-and-ai-implemntation.png',
+        icon: '/service--page-icons/cpu-svgrepo-com.svg',
         title: 'Tech & AI Implementation',
         description:
           'Integrate custom software, SaaS tools, and automation into a cohesive strategy your team can execute.',
@@ -90,7 +99,7 @@ export const serviceGroups = [
       },
       {
         slug: 'it-project-management',
-        icon: '/service--page-icons/it-project-management-icon.png',
+        icon: '/service--page-icons/it-project-management-icon.svg',
         title: 'IT Project Management',
         description:
           'Keep complex technical builds on schedule and budget with transparent sprint-based delivery.',
@@ -99,7 +108,7 @@ export const serviceGroups = [
       },
       {
         slug: 'strategy-operations-consulting',
-        icon: '/service--page-icons/compass-icon-for-strategy-and-operations-consulting.png',
+        icon: '/service--page-icons/compass-icon-for-strategy-and-operations-consulting.svg',
         title: 'Strategy & Operations Consulting',
         description:
           'Align your technology stack with clear commercial goals so every build drives measurable ROI.',
@@ -113,7 +122,7 @@ export const serviceGroups = [
     cards: [
       {
         slug: 'conversion-rate-optimization',
-        icon: '/service--page-icons/gears-icon.png',
+        icon: '/service--page-icons/gears-icon.svg',
         title: 'Conversion Rate Optimization (CRO)',
         description:
           'Turn traffic into qualified leads with evidence-based UX changes and copy updates.',
@@ -122,7 +131,7 @@ export const serviceGroups = [
       },
       {
         slug: 'analytics-tracking',
-        icon: '/service--page-icons/graph-icon-for-analytics-and-tracking-card.png',
+        icon: '/service--page-icons/graph-svgrepo-com.svg',
         title: 'Analytics & Tracking (GA4 & PostHog)',
         description:
           'Track every click, funnel drop-off, and conversion with clean data dashboards that guide smart decisions.',
@@ -131,7 +140,7 @@ export const serviceGroups = [
       },
       {
         slug: 'technical-seo-website-optimization',
-        icon: '/service--page-icons/globe-search-icon-for-seo-card.png',
+        icon: '/service--page-icons/globe-search-icon-for-seo-card.svg',
         title: 'Technical SEO & Website Optimization',
         description:
           'Optimize architecture, performance, and indexation to improve your search ranking in Google and AI results.',
@@ -140,7 +149,7 @@ export const serviceGroups = [
       },
       {
         slug: 'content-strategy-local-seo',
-        icon: '/service--page-icons/pin-map-icon-for-content-strategy-and-local-seo.png',
+        icon: '/service--page-icons/map-point-wave-svgrepo-com.svg',
         title: 'Content Strategy & Local SEO',
         description:
           'Attract high-intent local customers with consistent content and search visibility that compounds over time.',
@@ -149,7 +158,7 @@ export const serviceGroups = [
       },
       {
         slug: 'brand-identity-visual-design',
-        icon: '/service--page-icons/brand-palette-icon.png',
+        icon: '/service--page-icons/brand-palette-icon.svg',
         title: 'Brand Identity & Visual Design',
         description:
           'Stand out with a cohesive logo, color system, and visual identity built for conversion and trust.',

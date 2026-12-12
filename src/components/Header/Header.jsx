@@ -33,14 +33,14 @@ const Header = () => {
             <Link to="/discuss-project" className="text-gray-600 transition-colors duration-300 hover:text-orange-500">
               Contact Us
             </Link>
-            <Link to="/discuss-project" className="text-gray-600 transition-colors duration-300 hover:text-orange-500">
-              Get Started
+            <Link to="/discovery-call" className="text-gray-600 transition-colors duration-300 hover:text-orange-500">
+              Book a Call
             </Link>
           </div>
 
           {/* Desktop Button - Hidden below 815px */}
           <div className="hidden min-[815px]:flex items-center">
-            <Link to="/discuss-project" className="py-2 px-6 text-white bg-gradient-to-r from-orange-400 to-orange-600 rounded-md transition-all duration-300 hover:scale-105 focus:outline-none">
+            <Link to="/discovery-call" className="py-2 px-6 text-white bg-gradient-to-r from-orange-400 to-orange-600 rounded-md transition-all duration-300 hover:scale-105 focus:outline-none">
               Discuss a Project
             </Link>
           </div>
@@ -109,14 +109,14 @@ const Header = () => {
               Contact Us
             </Link>
             <Link
-              to="/discuss-project"
+              to="/discovery-call"
               onClick={closeMenu}
               className="block text-gray-600 hover:text-orange-500 transition-colors duration-300"
             >
-              Get Started
+              Book a Call
             </Link>
-            <Link to="/discuss-project" onClick={closeMenu} className="w-full py-2 px-6 text-white bg-gradient-to-r from-orange-400 to-orange-600 rounded-md transition-all duration-300 hover:scale-105 focus:outline-none text-center block">
-              Discuss a Project
+            <Link to="/discovery-call" onClick={closeMenu} className="w-full py-2 px-6 text-white bg-gradient-to-r from-orange-400 to-orange-600 rounded-md transition-all duration-300 hover:scale-105 focus:outline-none text-center block">
+              Book a Discovery Call
             </Link>
           </div>
         </div>

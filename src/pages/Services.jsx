@@ -165,7 +165,7 @@ function Services() {
                 <p>
                   We will look at your current setup and recommend the fastest path forward.
                 </p>
-                <Link to="/discuss-project" className="services-cta-button">
+                <Link to="/discovery-call" className="services-cta-button">
                   <span>Book a Free Strategy Call</span>
                   <span className="services-cta-button-arrow" aria-hidden="true">&rsaquo;</span>
                 </Link>

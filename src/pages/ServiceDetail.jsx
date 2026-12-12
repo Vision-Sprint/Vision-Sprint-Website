@@ -35,7 +35,7 @@ function ServiceDetail() {
                 <p className="service-detail-eyebrow">{service.groupTitle}</p>
                 <h1>{service.title}</h1>
                 <p>{service.heroDescription}</p>
-                <Link to="/discuss-project" className="service-detail-hero-cta">
+                <Link to="/discovery-call" className="service-detail-hero-cta">
                   Book a 15 min call
                 </Link>
               </div>
@@ -54,7 +54,7 @@ function ServiceDetail() {
               practical implementation aligned to your business goals.
             </p>
             <div className="service-detail-actions">
-              <Link to="/discuss-project" className="service-detail-primary-btn">
+              <Link to="/discovery-call" className="service-detail-primary-btn">
                 Discuss this service
               </Link>
               <Link to="/services" className="service-detail-secondary-btn">

@@ -4,35 +4,35 @@ import ServiceCard from '../ServiceCard/ServiceCard';
 const Services = () => {
   const services = [
     {
-      href: '/services',
+      href: '/services/business-analysis-process-optimization',
       imgSrc: '/bulb-svgrepo-com.svg', // Updated icon for Business Analysis
       title: 'Business Analysis',
       description:
         'Develop, grow and improve your business with trained experts',
     },
     {
-      href: '/services',
+      href: '/services/user-experience-design',
       imgSrc: '/magic-stick-3-svgrepo-com.svg', // Updated icon for Design Your App
       title: 'Design Your App',
       description:
         'Elevate your digital presence with world-class mobile and web app design.',
     },
     {
-      href: '/services/ux-audit',
+      href: '/services/user-experience-design',
       imgSrc: '/pen-tool-svgrepo-com.svg', // Updated icon for UX/UI Audit & Redesign
       title: 'UX/UI Audit & Redesign',
       description:
         'Enhance user experience and drive conversions with a comprehensive product audit and redesign.',
     },
     {
-      href: '/services/app-development',
+      href: '/services/mobile-app-development',
       imgSrc: '/phone-modern-svgrepo-com.svg', // Updated icon for Mobile App Development
       title: 'Mobile App Development',
       description:
         'Build fast, functional, and scalable mobile applications that leverage the latest technologies.',
     },
     {
-      href: '/services/web-app-development',
+      href: '/services/website-web-app-development',
       imgSrc: '/web-svgrepo-com.svg', // Updated icon for Web App Development
       title: 'Web App Development',
       description:
