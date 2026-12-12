@@ -1,16 +1,17 @@
 import React from 'react';
+import ServiceCard from '../ServiceCard/ServiceCard';
 
 const Services = () => {
   const services = [
     {
-      href: '',
+      href: '/services',
       imgSrc: '/bulb-svgrepo-com.svg', // Updated icon for Business Analysis
       title: 'Business Analysis',
       description:
         'Develop, grow and improve your business with trained experts',
     },
     {
-      href: '',
+      href: '/services',
       imgSrc: '/magic-stick-3-svgrepo-com.svg', // Updated icon for Design Your App
       title: 'Design Your App',
       description:
@@ -60,34 +61,13 @@ const Services = () => {
       {/* Services Grid */}
       <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {services.map((service, index) => (
-          <a
+          <ServiceCard
             key={index}
             href={service.href}
-            className="group flex flex-col bg-gray-50 rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300"
-          >
-            {/* Icon Section */}
-            <div
-              className="flex items-center justify-center h-40"
-              style={{ backgroundColor: '#f97316' }} // Icon section background color
-            >
-              <img
-                src={service.imgSrc}
-                alt={service.title}
-                className="h-16 w-16 object-contain group-hover:scale-105 transition-transform duration-300"
-              />
-            </div>
-
-            {/* Content Section */}
-            <div className="p-6">
-              <h3 className="text-lg font-bold text-orange-500 group-hover:text-orange-600 mb-2">
-                {service.title}
-              </h3>
-              <p className="text-gray-600 text-sm mb-4">{service.description}</p>
-              <div className="text-orange-500 font-semibold text-sm group-hover:text-orange-600 transition-colors duration-300">
-                Learn More →
-              </div>
-            </div>
-          </a>
+            imgSrc={service.imgSrc}
+            title={service.title}
+            description={service.description}
+          />
         ))}
       </div>
     </div>

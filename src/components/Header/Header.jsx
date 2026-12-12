@@ -8,6 +8,10 @@ const Header = () => {
     setIsMenuOpen(!isMenuOpen);
   };
 
+  const closeMenu = () => {
+    setIsMenuOpen(false);
+  };
+
   return (
     <section className="relative bg-white w-full">
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -20,9 +24,9 @@ const Header = () => {
 
           {/* Desktop Navigation - Hidden below 815px */}
           <div className="hidden min-[815px]:flex space-x-8 items-center">
-            <a href="/#Services" className="text-gray-600 transition-colors duration-300 hover:text-orange-500">
+            <Link to="/services" className="text-gray-600 transition-colors duration-300 hover:text-orange-500">
               Our Services
-            </a>
+            </Link>
             <a href="/#Portfolio" className="text-gray-600 transition-colors duration-300 hover:text-orange-500">
               Portfolio
             </a>
@@ -83,31 +87,35 @@ const Header = () => {
       {isMenuOpen && (
         <div className="min-[815px]:hidden absolute top-16 left-0 w-full bg-white shadow-lg z-50">
           <div className="px-4 pt-2 pb-4 space-y-4">
-            <a
-              href="/#Services"
+            <Link
+              to="/services"
+              onClick={closeMenu}
               className="block text-gray-600 hover:text-orange-500 transition-colors duration-300"
             >
               Our Services
-            </a>
+            </Link>
             <a
               href="/#Portfolio"
+              onClick={closeMenu}
               className="block text-gray-600 hover:text-orange-500 transition-colors duration-300"
             >
               Portfolio
             </a>
             <Link
               to="/discuss-project"
+              onClick={closeMenu}
               className="block text-gray-600 hover:text-orange-500 transition-colors duration-300"
             >
               Contact Us
             </Link>
             <Link
               to="/discuss-project"
+              onClick={closeMenu}
               className="block text-gray-600 hover:text-orange-500 transition-colors duration-300"
             >
               Get Started
             </Link>
-            <Link to="/discuss-project" className="w-full py-2 px-6 text-white bg-gradient-to-r from-orange-400 to-orange-600 rounded-md transition-all duration-300 hover:scale-105 focus:outline-none text-center block">
+            <Link to="/discuss-project" onClick={closeMenu} className="w-full py-2 px-6 text-white bg-gradient-to-r from-orange-400 to-orange-600 rounded-md transition-all duration-300 hover:scale-105 focus:outline-none text-center block">
               Discuss a Project
             </Link>
           </div>

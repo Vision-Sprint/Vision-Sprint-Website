@@ -36,7 +36,7 @@ function Footer() {
                         <h2 className="text-lg font-semibold mb-4">Vision Sprint</h2>
                         <ul className="space-y-2">
                             <li><a href="/#About" className="hover:text-gray-400">About</a></li>
-                            <li><a href="/#Services" className="hover:text-gray-400">Our Services</a></li>
+                            <li><Link to="/services" className="hover:text-gray-400">Our Services</Link></li>
                             <li><a href="/#Portfolio" className="hover:text-gray-400">Portfolio</a></li>
                             <li><Link to="/discuss-project" className="hover:text-gray-400">Contact Us</Link></li>
                             <li><Link to="/discuss-project" className="hover:text-gray-400">Careers</Link></li>
@@ -48,7 +48,7 @@ function Footer() {
                     <div className="connect text-center md:text-left">
                         <h2 className="text-lg font-semibold mb-4">Connect</h2>
                         <ul className="space-y-2">
-                            <li><a href="/#Services" className="hover:text-gray-400">Our Services</a></li>
+                            <li><Link to="/services" className="hover:text-gray-400">Our Services</Link></li>
                             <li><Link to="/discuss-project" className="hover:text-gray-400">Contact Us</Link></li>
                             <li><Link to="/discuss-project" className="hover:text-gray-400">Get Started</Link></li>
                             <li><a href="/#About" className="hover:text-gray-400">Privacy Policy</a></li>

@@ -5,6 +5,8 @@ import './App.css'
 
 const DiscussProject = lazy(() => import('./pages/DiscussProject'));
 const Crm = lazy(() => import('./pages/Crm'));
+const ServicesPage = lazy(() => import('./pages/Services'));
+const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
 
 function App() {
   return (
@@ -12,6 +14,8 @@ function App() {
       <Suspense fallback={null}>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/services" element={<ServicesPage />} />
+          <Route path="/services/:slug" element={<ServiceDetail />} />
           <Route path="/discuss-project" element={<DiscussProject />} />
           <Route path="/contact" element={<DiscussProject />} />
           <Route path="/crm" element={<Crm />} />
