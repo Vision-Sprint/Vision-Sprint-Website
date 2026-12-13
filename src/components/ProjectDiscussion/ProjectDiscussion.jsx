@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 // Website enquiries go straight into the CRM "Enquiries" inbox (insert-only for the public).
 // Supabase loads on submit so the public pages stay light.
 const submitEnquiry = async ({ name, email, phone, company, projectType, budget, timeline, message }) => {
@@ -53,7 +54,7 @@ const ProjectDiscussion = () => {
           const cleaned = value.replace(/\s/g, '').replace(/-/g, '');
           // Accept +27 followed by 9 digits, or 0 followed by 9 digits
           if (!/^(\+27\d{9}|0\d{9})$/.test(cleaned)) {
-            error = 'Please enter a valid South African phone number (e.g., +27 64 421 0047)';
+            error = 'Please enter a valid South African phone number';
           }
         }
         break;
@@ -269,7 +270,7 @@ const ProjectDiscussion = () => {
                   className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-all outline-none ${
                     errors.phone ? 'border-red-500 bg-red-50' : 'border-gray-300'
                   }`}
-                  placeholder="+27 64 421 0047"
+                  placeholder="Enter your phone number"
                 />
                 {errors.phone && <p className="mt-1 text-sm text-red-600">{errors.phone}</p>}
               </div>
@@ -436,16 +437,15 @@ const ProjectDiscussion = () => {
             <a href="mailto:visionsprintt@gmail.com" className="text-gray-600 text-sm hover:text-orange-500">visionsprintt@gmail.com</a>
           </div>
 
-          <div className="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 text-center border border-gray-100">
+          <Link to="/discovery-call" className="block bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 text-center border border-gray-100">
             <div className="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-orange-100 to-orange-200 rounded-full flex items-center justify-center">
               <svg className="w-8 h-8 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
               </svg>
             </div>
-            <h3 className="font-bold text-gray-800 mb-2 text-lg">Call Us</h3>
-            <p className="text-gray-600 text-sm mb-1">+27 64 421 0047</p>
-            <p className="text-gray-600 text-sm">+27 69 806 1824</p>
-          </div>
+            <h3 className="font-bold text-gray-800 mb-2 text-lg">Book a Meeting</h3>
+            <p className="text-gray-600 text-sm">Choose a convenient time</p>
+          </Link>
 
           <div className="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 text-center border border-gray-100">
             <div className="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-orange-100 to-orange-200 rounded-full flex items-center justify-center">

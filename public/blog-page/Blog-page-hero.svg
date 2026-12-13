@@ -1,0 +1,104 @@
+<svg width="1440" height="581" viewBox="0 0 1440 581" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g clip-path="url(#clip0_53_29)">
+<rect width="1440" height="581" fill="white"/>
+<rect width="1440" height="581" fill="#F97316"/>
+<g filter="url(#filter0_fn_53_29)">
+<path d="M1278.68 589.566C1256.85 543.78 1187.35 502.18 1082.83 472.344C978.305 442.509 845.718 426.423 709.217 427.016C572.716 427.609 441.383 444.842 339.141 475.576C236.899 506.31 170.55 548.5 152.18 594.461L716.5 620.5L1278.68 589.566Z" fill="url(#paint0_linear_53_29)"/>
+</g>
+<g filter="url(#filter1_f_53_29)">
+<ellipse cx="719.5" cy="644" rx="658.5" ry="184" fill="white"/>
+</g>
+<rect width="288" height="213.5" fill="url(#pattern0_53_29)"/>
+<rect x="288" width="288" height="213.5" fill="url(#pattern1_53_29)"/>
+<rect x="576" width="288" height="213.5" fill="url(#pattern2_53_29)"/>
+<rect x="864" width="288" height="213.5" fill="url(#pattern3_53_29)"/>
+<rect x="1152" width="288" height="213.5" fill="url(#pattern4_53_29)"/>
+<rect y="213.5" width="288" height="213.5" fill="url(#pattern5_53_29)"/>
+<rect x="288" y="213.5" width="288" height="213.5" fill="url(#pattern6_53_29)"/>
+<rect x="576" y="213.5" width="288" height="213.5" fill="url(#pattern7_53_29)"/>
+<rect x="864" y="213.5" width="288" height="213.5" fill="url(#pattern8_53_29)"/>
+<rect x="1152" y="213.5" width="288" height="213.5" fill="url(#pattern9_53_29)"/>
+<rect y="427" width="288" height="154" fill="url(#pattern10_53_29)"/>
+<rect x="288" y="427" width="288" height="154" fill="url(#pattern11_53_29)"/>
+<rect x="576" y="427" width="288" height="154" fill="url(#pattern12_53_29)"/>
+<rect x="864" y="427" width="288" height="154" fill="url(#pattern13_53_29)"/>
+<rect x="1152" y="427" width="288" height="154" fill="url(#pattern14_53_29)"/>
+</g>
+<defs>
+<filter id="filter0_fn_53_29" x="109.88" y="384.7" width="1211.1" height="278.1" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="21.15" result="effect1_foregroundBlur_53_29"/>
+<feTurbulence type="fractalNoise" baseFrequency="2 2" stitchTiles="stitch" numOctaves="3" result="noise" seed="5188" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="effect1_foregroundBlur_53_29" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="#FFFFFF" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect2_noise_53_29">
+<feMergeNode in="effect1_foregroundBlur_53_29" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+<filter id="filter1_f_53_29" x="18.7" y="417.7" width="1401.6" height="452.6" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="21.15" result="effect1_foregroundBlur_53_29"/>
+</filter>
+<pattern id="pattern0_53_29" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_53_29" transform="matrix(0.00208333 0 0 0.0028103 0 -0.0058548)"/>
+</pattern>
+<pattern id="pattern1_53_29" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_53_29" transform="matrix(0.00208333 0 0 0.0028103 0 -0.0058548)"/>
+</pattern>
+<pattern id="pattern2_53_29" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_53_29" transform="matrix(0.00208333 0 0 0.0028103 0 -0.0058548)"/>
+</pattern>
+<pattern id="pattern3_53_29" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_53_29" transform="matrix(0.00208333 0 0 0.0028103 0 -0.0058548)"/>
+</pattern>
+<pattern id="pattern4_53_29" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_53_29" transform="matrix(0.00208333 0 0 0.0028103 0 -0.0058548)"/>
+</pattern>
+<pattern id="pattern5_53_29" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_53_29" transform="matrix(0.00208333 0 0 0.0028103 0 -0.0058548)"/>
+</pattern>
+<pattern id="pattern6_53_29" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_53_29" transform="matrix(0.00208333 0 0 0.0028103 0 -0.0058548)"/>
+</pattern>
+<pattern id="pattern7_53_29" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_53_29" transform="matrix(0.00208333 0 0 0.0028103 0 -0.0058548)"/>
+</pattern>
+<pattern id="pattern8_53_29" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_53_29" transform="matrix(0.00208333 0 0 0.0028103 0 -0.0058548)"/>
+</pattern>
+<pattern id="pattern9_53_29" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_53_29" transform="matrix(0.00208333 0 0 0.0028103 0 -0.0058548)"/>
+</pattern>
+<pattern id="pattern10_53_29" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_53_29" transform="matrix(0.00208333 0 0 0.0038961 0 -0.00811688)"/>
+</pattern>
+<pattern id="pattern11_53_29" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_53_29" transform="matrix(0.00208333 0 0 0.0038961 0 -0.00811688)"/>
+</pattern>
+<pattern id="pattern12_53_29" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_53_29" transform="matrix(0.00208333 0 0 0.0038961 0 -0.00811688)"/>
+</pattern>
+<pattern id="pattern13_53_29" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_53_29" transform="matrix(0.00208333 0 0 0.0038961 0 -0.00811688)"/>
+</pattern>
+<pattern id="pattern14_53_29" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_53_29" transform="matrix(0.00208333 0 0 0.0038961 0 -0.00811688)"/>
+</pattern>
+<linearGradient id="paint0_linear_53_29" x1="716.5" y1="427" x2="716.5" y2="814" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FA8C40"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+<clipPath id="clip0_53_29">
+<rect width="1440" height="581" fill="white"/>
+</clipPath>
+<image id="image0_53_29" width="480" height="360" preserveAspectRatio="none" xlink:href="data:image/png;base64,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"/>
+</defs>
+</svg>
