@@ -1,0 +1,190 @@
+.discovery-call-page {
+  background: #f6f6f6;
+  min-height: 70vh;
+  color: #181818;
+  padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(3rem, 6vw, 5rem);
+}
+
+.discovery-call-hero,
+.discovery-call-hero-shell,
+.discovery-call-eyebrow,
+.discovery-call-hero h1,
+.discovery-call-intro {
+  display: none;
+}
+
+.booking-picker {
+  position: relative;
+  width: min(96vw, 1560px);
+  margin: 0 auto;
+  padding: 0 clamp(0px, 1vw, 1.6rem);
+}
+
+.booking-picker-single {
+  display: block;
+}
+
+.booking-card {
+  background: #fff;
+  border: 1px solid #dedede;
+  border-radius: 0.8rem;
+  overflow: hidden;
+  box-shadow: 0 12px 36px rgba(20, 20, 20, 0.08);
+}
+
+.booking-card-header {
+  min-height: 3.75rem;
+  display: flex;
+  align-items: center;
+  padding: 0 1.25rem;
+  border-bottom: 1px solid #e7e7e7;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #252525;
+}
+
+.booking-embed-shell {
+  min-height: 600px;
+  background: #fff;
+}
+
+.booking-embed-shell iframe {
+  display: block;
+  min-height: 600px;
+}
+
+.booking-note-toggle {
+  position: fixed;
+  z-index: 40;
+  right: clamp(1rem, 2vw, 2rem);
+  bottom: 1.25rem;
+  width: 12.5rem;
+  min-height: 3.75rem;
+  border: 1px solid #dedede;
+  border-radius: 999px;
+  background: #fff;
+  color: #272727;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 12px 32px rgba(20, 20, 20, 0.18);
+}
+
+.booking-note-toggle:hover {
+  border-color: #f96901;
+  color: #d85c00;
+}
+
+.booking-note-toggle span:last-child {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.booking-note-popover {
+  position: fixed;
+  z-index: 39;
+  right: clamp(1rem, 2vw, 2rem);
+  bottom: 5.75rem;
+  width: min(23rem, calc(100vw - 2rem));
+  background: #fff;
+  border: 1px solid #dedede;
+  border-radius: 0.8rem;
+  box-shadow: 0 18px 45px rgba(20, 20, 20, 0.16);
+  overflow: hidden;
+}
+
+.booking-note-popover-header {
+  min-height: 3.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.75rem 0 1rem;
+  border-bottom: 1px solid #ececec;
+  font-weight: 600;
+}
+
+.booking-note-close {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #555;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.booking-note-close:hover {
+  background: #f5f5f5;
+}
+
+.booking-notes {
+  padding: 1rem;
+  color: #4a4a4a;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.booking-notes p {
+  margin: 0;
+}
+
+.booking-notes ul {
+  margin: 0.75rem 0;
+  padding-left: 1.25rem;
+}
+
+.booking-notes li + li {
+  margin-top: 0.35rem;
+}
+
+.booking-note-footer {
+  border-top: 1px solid #ececec;
+  padding-top: 0.75rem;
+  color: #777;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 815px) {
+  .booking-picker-single {
+    display: block;
+  }
+
+  .booking-note-toggle {
+    left: 1rem;
+    right: 1rem;
+    width: auto;
+  }
+
+  .booking-note-popover {
+    left: 1rem;
+    right: 1rem;
+    bottom: 5.75rem;
+    width: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .discovery-call-page {
+    padding-top: 1rem;
+  }
+
+  .booking-picker {
+    width: 100%;
+    padding: 0 0.75rem;
+  }
+
+  .booking-card {
+    border-radius: 0.65rem;
+  }
+
+  .booking-embed-shell,
+  .booking-embed-shell iframe {
+    min-height: 680px;
+  }
+}
