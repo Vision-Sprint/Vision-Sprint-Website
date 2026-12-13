@@ -21,6 +21,10 @@ const routes = {
     title: 'Book a Discovery Call | Vision Sprint',
     description: 'Book a discovery call with Vision Sprint to discuss your website, mobile app, UI/UX, or business analysis project.',
   },
+  '/blog': {
+    title: 'Blog | Vision Sprint',
+    description: 'Explore practical insights from Vision Sprint on software, digital strategy, AI, UX, web development, and business growth.',
+  },
 };
 
 function escapeHtml(value) {
