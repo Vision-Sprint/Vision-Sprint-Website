@@ -9,6 +9,7 @@ const Crm = lazy(() => import('./pages/Crm'));
 const ServicesPage = lazy(() => import('./pages/Services'));
 const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
 const Blog = lazy(() => import('./pages/Blog'));
+const BlogPost = lazy(() => import('./pages/BlogPost'));
 
 function App() {
   return (
@@ -24,6 +25,7 @@ function App() {
           <Route path="/crm" element={<Crm />} />
           <Route path="/discovery-call" element={<DiscoveryCall />} />
           <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
         </Routes>
       </Suspense>
     </Router>

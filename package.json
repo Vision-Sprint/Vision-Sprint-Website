@@ -10,9 +10,14 @@
     "dev": "vite",
     "build": "vite build && node scripts/prerender.mjs",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "sanity:dev": "npm --prefix studio/vision-sprint-website run dev",
+    "sanity:build": "npm --prefix studio/vision-sprint-website run build",
+    "sanity:deploy": "npm --prefix studio/vision-sprint-website run deploy"
   },
   "dependencies": {
+    "@portabletext/react": "^6.2.0",
+    "@sanity/client": "^7.28.0",
     "@supabase/supabase-js": "^2.120.0",
     "jspdf": "^4.2.1",
     "react": "^18.3.1",
