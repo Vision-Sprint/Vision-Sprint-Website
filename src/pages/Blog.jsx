@@ -1,11 +1,36 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
+import { Link } from 'react-router-dom';
 import Banner from '../components/Banner/Banner';
 import Header from '../components/Header/Header';
 import Footer from '../components/Footer/Footer';
+import { sanityClient } from '../sanity/client';
+import { blogPostsQuery } from '../sanity/queries';
 import './Blog.css';
 
 const Blog = () => {
+  const [posts, setPosts] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+
+    sanityClient.fetch(blogPostsQuery)
+      .then((result) => {
+        if (active) setPosts(result);
+      })
+      .catch(() => {
+        if (active) setPosts([]);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <div className="App">
       <Helmet>
@@ -48,7 +73,40 @@ const Blog = () => {
 
           <section className="blog-content" aria-label="Latest articles">
             <p className="blog-content-eyebrow">Latest insights</p>
-            <h2>More helpful ideas are coming soon.</h2>
+            {loading ? (
+              <p className="blog-empty-state">Loading the latest articles…</p>
+            ) : posts.length ? (
+              <div className="blog-grid">
+                {posts.map((post) => (
+                  <article className="blog-card" key={post._id}>
+                    <Link to={`/blog/${post.slug}`} className="blog-card-link">
+                      {post.coverImage && (
+                        <img className="blog-card-image" src={post.coverImage} alt={post.coverImageAlt || post.title} loading="lazy" />
+                      )}
+                      <div className="blog-card-content">
+                        {post.categories?.length > 0 && (
+                          <p className="blog-card-category">{post.categories[0]}</p>
+                        )}
+                        <h2>{post.title}</h2>
+                        {post.excerpt && <p>{post.excerpt}</p>}
+                        <div className="blog-card-meta">
+                          {post.author && <span>{post.author}</span>}
+                          {post.publishedAt && (
+                            <time dateTime={post.publishedAt}>
+                              {new Date(post.publishedAt).toLocaleDateString('en-ZA', {
+                                day: 'numeric', month: 'long', year: 'numeric',
+                              })}
+                            </time>
+                          )}
+                        </div>
+                      </div>
+                    </Link>
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <h2>More helpful ideas are coming soon.</h2>
+            )}
           </section>
         </main>
 
