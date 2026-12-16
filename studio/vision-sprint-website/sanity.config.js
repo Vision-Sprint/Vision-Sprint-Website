@@ -8,7 +8,7 @@ export default defineConfig({
   title: 'Vision Sprint Website',
 
   projectId: '0839qgrf',
-  dataset: 'production',
+  dataset: process.env.SANITY_STUDIO_DATASET || 'production',
 
   plugins: [
     structureTool({

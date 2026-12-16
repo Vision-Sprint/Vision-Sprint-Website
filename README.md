@@ -65,7 +65,7 @@ Sanity Studio lives in `studio/vision-sprint-website` and is connected to projec
 3. In a separate terminal, enter `studio/vision-sprint-website`, run `npm run dev`, and open the printed Studio URL. Sign in with an account that has access to the project.
 4. Create an author and category, then create a blog post and publish it. The published post will appear on `/blog`; its article page is `/blog/<slug>`.
 
-Sanity Studio commands should be run from `studio/vision-sprint-website`. For production hosting, build and deploy that directory as a separate Sanity Studio, and configure the website's `VITE_SANITY_PROJECT_ID` and `VITE_SANITY_DATASET` build variables in Cloudflare Pages.
+Sanity Studio commands should be run from `studio/vision-sprint-website`. The hosted development Studio uses the private `development` dataset; production uses the `production` dataset that powers the live website. Deploy them independently from the repository root with `npm run sanity:deploy:dev` and `npm run sanity:deploy:production`. The development Studio is available at `https://vision-sprint-dev.sanity.studio` and production at `https://vision-sprint-production.sanity.studio` once their first deployments complete. Configure the website's `VITE_SANITY_PROJECT_ID` and `VITE_SANITY_DATASET=production` build variables in Cloudflare Pages; do not point the live website at the development dataset.
 
 ---
 
