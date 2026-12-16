@@ -20,6 +20,7 @@ export const blogPost = defineType({
     ], validation: (rule) => rule.required().min(1)}),
     defineField({name: 'author', title: 'Author', type: 'reference', to: [{type: 'author'}], group: 'publishing', validation: (rule) => rule.required()}),
     defineField({name: 'categories', title: 'Categories', type: 'array', group: 'publishing', of: [{type: 'reference', to: [{type: 'category'}]}]}),
+    defineField({name: 'featured', title: 'Featured article', type: 'boolean', group: 'publishing', initialValue: false, description: 'Highlight this article above the latest insights on the blog page.'}),
     defineField({name: 'tags', title: 'Tags', type: 'array', group: 'publishing', of: [{type: 'string'}], options: {layout: 'tags'}}),
     defineField({name: 'publishedAt', title: 'Publish date and time', type: 'datetime', group: 'publishing', initialValue: () => new Date().toISOString(), validation: (rule) => rule.required()}),
     defineField({name: 'seoTitle', title: 'SEO title', type: 'string', group: 'seo', validation: (rule) => rule.max(60)}),

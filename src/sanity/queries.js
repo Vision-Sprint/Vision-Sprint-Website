@@ -5,6 +5,7 @@ export const blogPostsQuery = `*[
   title,
   "slug": slug.current,
   excerpt,
+  featured,
   seoTitle,
   seoDescription,
   publishedAt,

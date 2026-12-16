@@ -11,6 +11,10 @@ import './Blog.css';
 const Blog = () => {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const featuredPost = posts.find((post) => post.featured) || null;
+  const latestPosts = featuredPost
+    ? posts.filter((post) => post._id !== featuredPost._id)
+    : posts;
 
   useEffect(() => {
     let active = true;
@@ -71,43 +75,109 @@ const Blog = () => {
             </div>
           </section>
 
-          <section className="blog-content" aria-label="Latest articles">
-            <p className="blog-content-eyebrow">Latest insights</p>
-            {loading ? (
-              <p className="blog-empty-state">Loading the latest articles…</p>
-            ) : posts.length ? (
-              <div className="blog-grid">
-                {posts.map((post) => (
-                  <article className="blog-card" key={post._id}>
-                    <Link to={`/blog/${post.slug}`} className="blog-card-link">
-                      {post.coverImage && (
-                        <img className="blog-card-image" src={post.coverImage} alt={post.coverImageAlt || post.title} loading="lazy" />
-                      )}
-                      <div className="blog-card-content">
-                        {post.categories?.length > 0 && (
-                          <p className="blog-card-category">{post.categories[0]}</p>
+          <div className="blog-content">
+            {!loading && featuredPost && (
+              <section className="blog-featured" aria-labelledby="featured-article-title">
+                <p className="blog-content-eyebrow">Featured insight</p>
+                <article className="blog-featured-card">
+                  <Link
+                    to={`/blog/${featuredPost.slug}`}
+                    className={featuredPost.coverImage ? 'blog-featured-link' : 'blog-featured-link blog-featured-link-no-image'}
+                  >
+                    {featuredPost.coverImage && (
+                      <img
+                        className="blog-featured-image"
+                        src={featuredPost.coverImage}
+                        alt={featuredPost.coverImageAlt || featuredPost.title}
+                        loading="lazy"
+                      />
+                    )}
+                    <div className="blog-featured-content">
+                      <div className="blog-featured-author">
+                        {featuredPost.authorImage ? (
+                          <img src={featuredPost.authorImage} alt={featuredPost.authorImageAlt || ''} />
+                        ) : (
+                          <span aria-hidden="true">{featuredPost.author?.charAt(0) || 'V'}</span>
                         )}
-                        <h2>{post.title}</h2>
-                        {post.excerpt && <p>{post.excerpt}</p>}
-                        <div className="blog-card-meta">
-                          {post.author && <span>{post.author}</span>}
-                          {post.publishedAt && (
-                            <time dateTime={post.publishedAt}>
-                              {new Date(post.publishedAt).toLocaleDateString('en-ZA', {
-                                day: 'numeric', month: 'long', year: 'numeric',
+                        <div>
+                          {featuredPost.author && <p>{featuredPost.author}</p>}
+                          {featuredPost.publishedAt && (
+                            <time dateTime={featuredPost.publishedAt}>
+                              {new Date(featuredPost.publishedAt).toLocaleDateString('en-US', {
+                                day: '2-digit', month: 'short', year: 'numeric',
                               })}
                             </time>
                           )}
                         </div>
                       </div>
-                    </Link>
-                  </article>
-                ))}
-              </div>
-            ) : (
-              <h2>More helpful ideas are coming soon.</h2>
+                      <div className="blog-featured-main">
+                        <div className="blog-card-title-row">
+                          <h2 id="featured-article-title">{featuredPost.title}</h2>
+                          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                            <path d="M7 17 17 7M7 7h10v10" />
+                          </svg>
+                        </div>
+                        {featuredPost.excerpt && <p className="blog-featured-excerpt">{featuredPost.excerpt}</p>}
+                      </div>
+                      {featuredPost.categories?.length > 0 && (
+                        <div className="blog-featured-tags" aria-label="Article categories">
+                          {featuredPost.categories.map((category) => (
+                            <span key={`${featuredPost._id}-${category}`}>{category}</span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </Link>
+                </article>
+              </section>
             )}
-          </section>
+
+            <section aria-label="Latest articles">
+              <p className="blog-content-eyebrow">Latest insights</p>
+              {loading ? (
+                <p className="blog-empty-state">Loading the latest articles…</p>
+              ) : latestPosts.length ? (
+                <div className="blog-grid">
+                  {latestPosts.map((post) => (
+                    <article className="blog-card" key={post._id}>
+                      <Link to={`/blog/${post.slug}`} className="blog-card-link">
+                        {post.coverImage && (
+                          <img className="blog-card-image" src={post.coverImage} alt={post.coverImageAlt || post.title} loading="lazy" />
+                        )}
+                        <div className="blog-card-content">
+                          {(post.categories?.length > 0 || post.publishedAt) && (
+                            <div className="blog-card-label-row">
+                              {post.categories?.length > 0 && (
+                                <p className="blog-card-category">{post.categories[0]}</p>
+                              )}
+                              {post.publishedAt && (
+                                <time dateTime={post.publishedAt}>
+                                  {new Date(post.publishedAt).toLocaleDateString('en-US', {
+                                    day: '2-digit', month: 'short', year: 'numeric',
+                                  })}
+                                </time>
+                              )}
+                            </div>
+                          )}
+                          <div className="blog-card-title-row">
+                            <h2>{post.title}</h2>
+                            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                              <path d="M7 17 17 7M7 7h10v10" />
+                            </svg>
+                          </div>
+                          <div className="blog-card-meta">
+                            {post.author && <span>{post.author}</span>}
+                          </div>
+                        </div>
+                      </Link>
+                    </article>
+                  ))}
+                </div>
+              ) : (
+                <h2>More helpful ideas are coming soon.</h2>
+              )}
+            </section>
+          </div>
         </main>
 
         <Footer />
