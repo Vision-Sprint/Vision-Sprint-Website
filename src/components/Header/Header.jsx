@@ -1,8 +1,11 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { serviceGroups } from '../../data/serviceCatalog';
+import './Header.css';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isMobileServicesOpen, setIsMobileServicesOpen] = useState(false);
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -14,7 +17,7 @@ const Header = () => {
 
   return (
     <section className="relative bg-white w-full">
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="header-container w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo section */}
           <Link to="/" className="flex items-center">
@@ -23,24 +26,49 @@ const Header = () => {
           </Link>
 
           {/* Desktop Navigation - Hidden below 815px */}
-          <div className="hidden min-[815px]:flex space-x-8 items-center">
-            <Link to="/services" className="text-gray-600 transition-colors duration-300 hover:text-orange-500">
-              Our Services
-            </Link>
-            <a href="/#Portfolio" className="text-gray-600 transition-colors duration-300 hover:text-orange-500">
+          <nav className="header-desktop-nav hidden min-[815px]:flex items-center" aria-label="Main navigation">
+            <div className="services-nav-item">
+              <Link to="/services" className="header-nav-link" aria-haspopup="true">
+                Our Services
+              </Link>
+              <div className="services-dropdown" aria-label="Services menu">
+                <div className="services-dropdown-grid">
+                  {serviceGroups.map((group) => (
+                    <section className="services-dropdown-group" key={group.title}>
+                      <Link className="services-dropdown-heading" to="/services">
+                        {group.title === 'Digital Marketing' ? 'Digital Marketing Services' : `${group.title} Services`}
+                      </Link>
+                      <ul>
+                        {group.cards.map((service) => (
+                          <li key={service.slug}>
+                            <Link to={`/services/${service.slug}`}>{service.title}</Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  ))}
+                  <section className="services-dropdown-promo">
+                    <h2>Launch in 14 Days</h2>
+                    <p>Need a high-converting website or MVP fast? See how our fixed-scope design and development sprints work.</p>
+                    <Link to="/services" className="services-dropdown-button">View Sprint Packages</Link>
+                  </section>
+                </div>
+              </div>
+            </div>
+            <a href="/#Portfolio" className="header-nav-link">
               Portfolio
             </a>
-            <Link to="/blog" className="text-gray-600 transition-colors duration-300 hover:text-orange-500">
+            <Link to="/blog" className="header-nav-link">
               Blog
             </Link>
-            <Link to="/discuss-project" className="text-gray-600 transition-colors duration-300 hover:text-orange-500">
+            <Link to="/discuss-project" className="header-nav-link">
               Contact Us
             </Link>
-          </div>
+          </nav>
 
           {/* Desktop Button - Hidden below 815px */}
-          <div className="hidden min-[815px]:flex items-center">
-            <Link to="/discovery-call" className="py-2 px-6 text-white bg-gradient-to-r from-orange-400 to-orange-600 rounded-md transition-all duration-300 hover:scale-105 focus:outline-none">
+          <div className="header-desktop-cta hidden min-[815px]:flex items-center">
+            <Link to="/discovery-call" className="header-cta">
               Discuss a Project
             </Link>
           </div>
@@ -85,15 +113,30 @@ const Header = () => {
 
       {/* Mobile menu - Visible below 815px */}
       {isMenuOpen && (
-        <div className="min-[815px]:hidden absolute top-16 left-0 w-full bg-white shadow-lg z-50">
+        <div className="mobile-menu min-[815px]:hidden absolute top-16 left-0 w-full bg-white shadow-lg z-50">
           <div className="px-4 pt-2 pb-4 space-y-4">
-            <Link
-              to="/services"
-              onClick={closeMenu}
-              className="block text-gray-600 hover:text-orange-500 transition-colors duration-300"
-            >
-              Our Services
-            </Link>
+            <div className="mobile-services">
+              <div className="mobile-services-row">
+                <Link to="/services" onClick={closeMenu}>Our Services</Link>
+                <button
+                  type="button"
+                  aria-label="Toggle service links"
+                  aria-expanded={isMobileServicesOpen}
+                  onClick={() => setIsMobileServicesOpen((open) => !open)}
+                >
+                  {isMobileServicesOpen ? '−' : '+'}
+                </button>
+              </div>
+              {isMobileServicesOpen && (
+                <div className="mobile-service-links">
+                  {serviceGroups.flatMap((group) => group.cards).map((service) => (
+                    <Link key={service.slug} to={`/services/${service.slug}`} onClick={closeMenu}>
+                      {service.title}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
             <a
               href="/#Portfolio"
               onClick={closeMenu}

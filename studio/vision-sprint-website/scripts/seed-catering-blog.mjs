@@ -105,7 +105,7 @@ await client.createOrReplace({
   tags: ['catering', 'Johannesburg', 'lead generation', 'web strategy', 'CRM', 'SEO'],
   publishedAt: new Date().toISOString(),
   seoTitle: 'Why Joburg Caterers Lose Corporate Inquiries',
-  seoDescription: 'Discover five reasons Johannesburg catering companies lose corporate inquiries—and how faster quotes, local SEO, better packaging, trust, and follow-up can win repeat revenue.',
+  seoDescription: 'Why do Johannesburg caterers lose corporate leads? Explore how faster quotes, local SEO, clear packages, trust, and follow-up can win repeat business.',
 })
 
 console.log('Published sample blog post and attached author/cover images.')
