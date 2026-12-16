@@ -1,0 +1,411 @@
+.services-page {
+  background: #f6f6f6;
+  color: #181818;
+  padding-bottom: 4rem;
+}
+
+.services-hero {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+}
+
+.services-hero-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+}
+
+.services-intro {
+  /* Bottom padding controls (1rem = 16px by default) */
+  --bottom-min: 5.5rem;     /* Smallest bottom space on narrow screens (24px) */
+  --bottom-max: 6.25rem;    /* Largest bottom space on wide screens (32px) */
+  --bottom-scale: 0.5;      /* < 1 shrinks uniformly, > 1 grows uniformly */
+
+  /* Base fluid rate before scaling */
+  --bottom-fluid: calc(9.5vw * var(--bottom-scale));
+
+  width: min(96vw, 1560px);
+  margin: 0 auto;
+  padding:
+    clamp(2rem, 3.5vw, 3.25rem)
+    clamp(1rem, 4.8vw, 6.25rem)
+    clamp(var(--bottom-min), var(--bottom-fluid), var(--bottom-max))
+    clamp(1rem, 1.6vw, 1.375rem);
+}
+
+.services-intro-lead {
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.35rem, 1rem + 1vw, 1.75rem);
+  line-height: 1.25;
+  padding: 0;
+  margin-bottom: 0.15rem;
+  color: #505050;
+}
+
+.services-intro p {
+  color: #555;
+  line-height: 1.55;
+  max-width: 76ch;
+}
+
+.services-intro-copy {
+  position: relative;
+  left: -0.0625rem;
+  top: clamp(0rem, 0.5vw, 0.875rem);
+  font-size: clamp(1.05rem, 0.82rem + 0.85vw, 1.4375rem);
+  font-weight: 300;
+  width: min(100%, 88.135rem);
+  display: flex;
+  flex-direction: column;
+}
+
+.service-group {
+  --group-gap: 3rem; /* Adjust up or down to taste */
+  width: min(96vw, 1560px);
+  margin: 0 auto var(--group-gap);
+  padding: 0.8rem 1.2rem 1.1rem;
+}
+
+.service-grid-wide {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+.service-group-eyebrow {
+  color: #f06d12;
+  font-size: 1.6rem;
+  line-height: 1;
+  margin-bottom: 0.15rem;
+}
+
+.service-group h2 {
+  font-size: 2rem;
+  color: #272727;
+  margin-bottom: 0.8rem;
+  font-weight: 400;
+}
+
+.sprint-process {
+  /* Size controls (1rem = 16px by default) */
+  --step-circle-size: 72px;        /* Was 54px */
+  --step-number-size: 1.55rem;     /* Was 1.2rem */
+  --step-heading-size: 2.4rem;     /* Section H2: was 2rem */
+  --step-title-size: 1.35rem;      /* Step H3: was browser default */
+  --step-body-size: 1.15rem;       /* Step paragraph: was browser default */
+  --step-row-gap: 1.6rem;          /* Space between steps: was 1.1rem */
+  --step-col-gap: 1.35rem;         /* Space between circle and text: was 1rem */
+
+  width: min(96vw, 1560px);
+  margin: 2.8rem auto 0;
+  padding: 0 1.2rem;
+}
+
+.sprint-process h2 {
+  font-size: var(--step-heading-size);
+  font-weight: 500;
+  margin-bottom: 1.8rem;
+}
+
+.process-steps {
+  display: grid;
+  gap: var(--step-row-gap);
+  max-width: 82ch;
+}
+
+.process-step {
+  display: grid;
+  grid-template-columns: var(--step-circle-size) 1fr;
+  gap: var(--step-col-gap);
+  align-items: start;
+}
+
+.process-step-index {
+  width: var(--step-circle-size);
+  height: var(--step-circle-size);
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+  background: #f9b37e;
+  color: #fff;
+  font-size: var(--step-number-size);
+}
+
+.process-step:nth-child(n + 2) .process-step-index {
+  background: #d9d9d9;
+}
+
+.process-step-content h3 {
+  color: #f06d12;
+  font-size: var(--step-title-size);
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.process-step-content p {
+  color: #383838;
+  font-size: var(--step-body-size);
+  line-height: 1.6;
+}
+
+.services-faq {
+  /* FAQ text size controls (1rem = 16px by default) */
+  --faq-heading-size: 2.4rem;     /* Section H2: was 2rem */
+  --faq-question-size: 1.25rem;   /* Question button text: was browser default */
+  --faq-arrow-size: 1.75rem;      /* Arrow icon: was 1.4rem */
+  --faq-answer-size: 1.125rem;    /* Expanded answer text: was browser default */
+
+  width: min(96vw, 1560px);
+  margin: 2.8rem auto 0;
+  padding: 0 1.2rem;
+}
+
+.services-faq h2 {
+  font-size: var(--faq-heading-size);
+  font-weight: 500;
+  margin-bottom: 1.2rem;
+}
+
+.faq-list {
+  border: 1px solid #d5d5d5;
+  background: #fff;
+}
+
+.faq-item {
+  width: 100%;
+  border: none;
+  border-bottom: 1px dashed #7f7f7f;
+  background: #fff;
+  text-align: left;
+  padding: 1.25rem 1.3rem;
+  color: #4a4a4a;
+  font-size: var(--faq-question-size);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+}
+
+.faq-item:last-child {
+  border-bottom: none;
+}
+
+.faq-arrow {
+  color: #f06d12;
+  font-size: var(--faq-arrow-size);
+  line-height: 1;
+}
+
+.faq-answer {
+  grid-column: 1 / -1;
+  margin-top: 0.75rem;
+  color: #555;
+  font-size: var(--faq-answer-size);
+  line-height: 1.65;
+}
+
+.services-cta {
+  /* CTA controls (1rem = 16px by default) */
+  --cta-bg: linear-gradient(120deg, #f96901, #ff7b21);
+  --cta-radius: 1.2rem;
+  --cta-padding: 2.75rem 3.25rem 2.95rem;
+  --cta-eyebrow-size: 1.8rem;
+  --cta-icon-size: 6.4rem;
+  --cta-title-size: 1.95rem;
+  --cta-body-size: 1.15rem;
+  --cta-button-size: 1.08rem;
+
+  width: min(96vw, 1560px);
+  box-sizing: border-box;
+  margin: 3.5rem auto 0;
+  padding: var(--cta-padding);
+  background: var(--cta-bg);
+  border-radius: var(--cta-radius);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.services-cta-eyebrow {
+  font-size: var(--cta-eyebrow-size);
+  font-weight: 400;
+  line-height: 1.3;
+  color: #fff;
+  margin: 0;
+}
+
+.services-cta-main {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 2.1rem;
+}
+
+.services-cta-icon {
+  font-size: var(--cta-icon-size);
+  line-height: 1;
+  color: #fff;
+  display: flex;
+  align-items: center;
+}
+
+.services-cta-icon img {
+  width: var(--cta-icon-size);
+  height: var(--cta-icon-size);
+  object-fit: contain;
+}
+
+.services-cta-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.services-cta-copy h2 {
+  font-size: var(--cta-title-size);
+  font-weight: 400;
+  line-height: 1.3;
+  color: #fff;
+  margin: 0;
+}
+
+.services-cta-copy p {
+  margin-top: 0.4rem;
+  font-size: var(--cta-body-size);
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.92);
+  line-height: 1.5;
+  max-width: 72ch;
+}
+
+.services-cta-button {
+  align-self: flex-end;
+  margin-top: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.55rem;
+  background: transparent;
+  color: #fff;
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  border-radius: 999px;
+  padding: 0.95rem 1.85rem;
+  font-size: var(--cta-button-size);
+  font-weight: 400;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.services-cta-button:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.services-cta-button-arrow {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+@media (max-width: 1000px) {
+  .services-cta {
+    --cta-padding: 2rem 1.75rem;
+  }
+
+  .services-cta-main {
+    gap: 1.35rem;
+  }
+}
+
+@media (min-width: 700px) {
+  .service-grid-wide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .service-grid-wide {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1700px) {
+  .services-intro {
+    padding: 4.25rem 6.25rem var(--bottom-max) 1.375rem;
+  }
+
+  .services-intro-lead {
+    font-size: 1.75rem;
+  }
+
+  .services-intro-copy {
+    top: 0.875rem;
+    font-size: 1.4375rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .services-hero {
+    margin: 0;
+    padding: 0;
+  }
+
+  .service-group,
+  .services-intro,
+  .services-faq,
+  .sprint-process {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .sprint-process {
+    --step-circle-size: 52px;
+    --step-number-size: 1.2rem;
+    --step-heading-size: 1.65rem;
+    --step-title-size: 1.15rem;
+    --step-body-size: 1rem;
+    --step-col-gap: 1rem;
+  }
+
+  .services-faq {
+    --faq-heading-size: 1.65rem;
+    --faq-question-size: 1.08rem;
+    --faq-arrow-size: 1.45rem;
+    --faq-answer-size: 1rem;
+  }
+
+  .service-group h2 {
+    font-size: 1.5rem;
+  }
+
+  .service-group-eyebrow {
+    font-size: 1.35rem;
+  }
+
+  .services-cta {
+    --cta-padding: 1.45rem;
+    --cta-eyebrow-size: 1.2rem;
+    --cta-icon-size: 3.75rem;
+    --cta-title-size: 1.3rem;
+    --cta-body-size: 0.98rem;
+    --cta-button-size: 1rem;
+    width: auto;
+    margin-left: 1rem;
+    margin-right: 1rem;
+  }
+
+  .services-cta-main {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  .services-cta-button {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
