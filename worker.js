@@ -123,7 +123,9 @@ async function handleEnquiry(request, env) {
     let result = null;
     try {
       result = JSON.parse(responseText);
-    } catch {}
+    } catch {
+      result = null;
+    }
 
     if (!result || (result.status !== 'success' && result.ok !== true)) {
       return jsonResponse(502, { ok: false, error: 'Upstream service unavailable.' });
