@@ -1,6 +1,8 @@
 const TURNSTILE_VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 const MAX_BODY_BYTES = 12_000;
 const MAX_TURNSTILE_TOKEN_LENGTH = 2048;
+const RATE_LIMIT_WINDOW_MS = 60_000;
+const RATE_LIMIT_MAX_REQUESTS = 5;
 
 const jsonResponse = (status, body) =>
   new Response(JSON.stringify(body), {
@@ -10,6 +12,38 @@ const jsonResponse = (status, body) =>
 
 const singleLine = (value) => value.replace(/[\r\n]+/g, ' ').trim();
 const isString = (value) => typeof value === 'string';
+
+const rateLimitBuckets = new Map();
+
+function isAutomationRequest(request, payload) {
+  const userAgent = (request.headers.get('User-Agent') || '').toLowerCase();
+  const automationUserAgents = /playwright|puppeteer|selenium|webdriver|headlesschrome|phantomjs|crawler|spider|bot/i;
+  const automation = payload?.automation;
+  return automationUserAgents.test(userAgent) || automation?.webdriver === true || automation?.headless === true;
+}
+
+function checkRateLimit(request) {
+  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+  const now = Date.now();
+  let bucket = rateLimitBuckets.get(ip);
+  if (!bucket || now - bucket.startedAt >= RATE_LIMIT_WINDOW_MS) {
+    bucket = { startedAt: now, count: 0 };
+  }
+  bucket.count += 1;
+  rateLimitBuckets.set(ip, bucket);
+
+  if (rateLimitBuckets.size > 5000) {
+    for (const [key, value] of rateLimitBuckets) {
+      if (now - value.startedAt >= RATE_LIMIT_WINDOW_MS) rateLimitBuckets.delete(key);
+    }
+  }
+
+  if (bucket.count > RATE_LIMIT_MAX_REQUESTS) {
+    const retryAfter = Math.max(1, Math.ceil((RATE_LIMIT_WINDOW_MS - (now - bucket.startedAt)) / 1000));
+    return { allowed: false, retryAfter };
+  }
+  return { allowed: true, retryAfter: 0 };
+}
 
 function sanitizeEnquiry(payload) {
   if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return null;
@@ -75,6 +109,22 @@ async function handleEnquiry(request, env) {
     return jsonResponse(200, { ok: true, message: 'Enquiry received.' });
   }
 
+  if (isAutomationRequest(request, payload)) {
+    return jsonResponse(403, { ok: false, error: 'Bot verification failed.' });
+  }
+
+  const rateLimit = checkRateLimit(request);
+  if (!rateLimit.allowed) {
+    return new Response(JSON.stringify({ ok: false, error: 'Too many requests.' }), {
+      status: 429,
+      headers: {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'Retry-After': String(rateLimit.retryAfter),
+      },
+    });
+  }
+
   const token = payload?.turnstileToken;
   if (!isString(token) || !token.trim() || token.length > MAX_TURNSTILE_TOKEN_LENGTH) {
     return jsonResponse(403, { ok: false, error: 'Bot verification failed.' });
@@ -105,6 +155,11 @@ async function handleEnquiry(request, env) {
     }
   } catch {
     return jsonResponse(403, { ok: false, error: 'Bot verification failed.' });
+  }
+
+  const { allowed, retryAfter } = checkRateLimit(request);
+  if (!allowed) {
+    return jsonResponse(429, { ok: false, error: 'Too many requests. Please try again later.', retryAfter });
   }
 
   try {

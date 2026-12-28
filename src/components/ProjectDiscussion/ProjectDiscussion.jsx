@@ -192,6 +192,10 @@ const ProjectDiscussion = () => {
           projectDetails: formData.message,
           website: e.currentTarget.elements.website?.value || '',
           turnstileToken,
+          automation: {
+            webdriver: Boolean(navigator.webdriver),
+            headless: Boolean(navigator.webdriver && /Headless/i.test(navigator.userAgent)),
+          },
         }),
       });
       const result = await response.json().catch(() => null);
@@ -451,7 +455,7 @@ const ProjectDiscussion = () => {
 
             {/* Cloudflare Turnstile verification */}
             <div>
-              <div ref={turnstileContainer} />
+              <div ref={turnstileContainer} style={{ transform: 'scale(1.05)', transformOrigin: '0 0' }} />
               {turnstileError && <p className="mt-2 text-sm text-red-600" role="alert">{turnstileError}</p>}
             </div>
 
