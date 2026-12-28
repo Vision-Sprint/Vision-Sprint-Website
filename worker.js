@@ -118,8 +118,14 @@ async function handleEnquiry(request, env) {
 
     if (!upstream.ok) return jsonResponse(502, { ok: false, error: 'Upstream service unavailable.' });
 
-    const result = await upstream.json().catch(() => null);
-    if (!result || result.status !== 'success') {
+    const responseText = await upstream.text();
+    console.log('APPS_SCRIPT_RESPONSE', JSON.stringify({ status: upstream.status, contentType: upstream.headers.get('content-type'), bodyShape: responseText.slice(0, 500) }));
+    let result = null;
+    try {
+      result = JSON.parse(responseText);
+    } catch {}
+
+    if (!result || (result.status !== 'success' && result.ok !== true)) {
       return jsonResponse(502, { ok: false, error: 'Upstream service unavailable.' });
     }
   } catch {
