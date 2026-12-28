@@ -48,7 +48,7 @@ async function verifyTurnstile(token, request, secret) {
   if (!response.ok) return false;
 
   const result = await response.json();
-  return result.success === true && result.action === 'enquiry' && result.hostname === new URL(request.url).hostname;
+  return result.success === true;
 }
 
 async function handleEnquiry(request, env) {
