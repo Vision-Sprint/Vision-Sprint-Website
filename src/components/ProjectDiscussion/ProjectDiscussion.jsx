@@ -1,19 +1,12 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-// Website enquiries go straight into the CRM "Enquiries" inbox (insert-only for the public).
-// Supabase loads on submit so the public pages stay light.
-const submitEnquiry = async ({ name, email, phone, company, projectType, budget, timeline, message }) => {
-  const { supabase } = await import('../../crm/supabase');
-  if (!supabase) return { success: false, error: 'The enquiry form isn’t connected yet. Please contact us directly.' };
-  const { error } = await supabase.from('enquiries').insert({
-    name: name.trim(), email: email.trim(), phone: phone || null, company: company || null,
-    project_type: projectType, budget: budget || null, timeline: timeline || null, message: message.trim(),
-  });
-  return error ? { success: false, error: 'Something went wrong sending your request. Please try again.' } : { success: true };
-};
 import './ProjectDiscussion.css';
 
+const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY;
+
 const ProjectDiscussion = () => {
+  const turnstileContainer = useRef(null);
+  const turnstileWidgetId = useRef(null);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -29,6 +22,67 @@ const ProjectDiscussion = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitMessage, setSubmitMessage] = useState('');
   const [messageType, setMessageType] = useState(''); // 'success' or 'error'
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const [turnstileReady, setTurnstileReady] = useState(false);
+  const [turnstileError, setTurnstileError] = useState('');
+
+  useEffect(() => {
+    if (!TURNSTILE_SITE_KEY) {
+      setTurnstileError('The security check is not configured. Please contact us directly.');
+      return undefined;
+    }
+
+    const renderWidget = () => {
+      if (!window.turnstile || !turnstileContainer.current || turnstileWidgetId.current !== null) return;
+      turnstileWidgetId.current = window.turnstile.render(turnstileContainer.current, {
+        sitekey: TURNSTILE_SITE_KEY,
+        action: 'enquiry',
+        callback: (token) => {
+          setTurnstileToken(token);
+          setTurnstileError('');
+        },
+        'expired-callback': () => setTurnstileToken(''),
+        'error-callback': () => {
+          setTurnstileToken('');
+          setTurnstileError('The security check could not be completed. Please try again.');
+        },
+      });
+      setTurnstileReady(true);
+    };
+
+    const scriptId = 'cloudflare-turnstile-api';
+    let script = document.getElementById(scriptId);
+    const onLoad = () => renderWidget();
+    const onError = () => setTurnstileError('The security check could not be loaded. Please refresh and try again.');
+
+    if (!script) {
+      script = document.createElement('script');
+      script.id = scriptId;
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      script.async = true;
+      script.defer = true;
+    }
+    script.addEventListener('load', onLoad);
+    script.addEventListener('error', onError);
+    if (window.turnstile) onLoad();
+    else if (!script.isConnected) document.head.appendChild(script);
+
+    return () => {
+      script.removeEventListener('load', onLoad);
+      script.removeEventListener('error', onError);
+      if (turnstileWidgetId.current !== null && window.turnstile) {
+        window.turnstile.remove(turnstileWidgetId.current);
+        turnstileWidgetId.current = null;
+      }
+    };
+  }, []);
+
+  const resetTurnstile = () => {
+    setTurnstileToken('');
+    if (turnstileWidgetId.current !== null && window.turnstile) {
+      window.turnstile.reset(turnstileWidgetId.current);
+    }
+  };
 
   // Real-time validation
   const validateField = (name, value) => {
@@ -121,35 +175,43 @@ const ProjectDiscussion = () => {
       return;
     }
 
+    if (!turnstileToken) {
+      setMessageType('error');
+      setSubmitMessage('Please complete the security check before submitting.');
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
-      // Honeypot: real people never fill the hidden "website" field; bots do. Pretend success.
-      const result = e.target.elements.website?.value ? { success: true } : await submitEnquiry(formData);
-
-      if (result.success) {
-        setMessageType('success');
-        setSubmitMessage('✅ Thanks! Your request has been received. We\'ll get back to you within 24 hours.');
-        
-        // Clear form after successful submission
-        setFormData({
-          name: '',
-          email: '',
-          phone: '',
-          company: '',
-          projectType: '',
-          budget: '',
-          timeline: '',
-          message: '',
-        });
-        setErrors({});
-      } else {
-        setMessageType('error');
-        setSubmitMessage('❌ ' + result.error);
+      const response = await fetch('/api/enquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...formData,
+          projectDetails: formData.message,
+          website: e.currentTarget.elements.website?.value || '',
+          turnstileToken,
+          automation: {
+            webdriver: Boolean(navigator.webdriver),
+            headless: Boolean(navigator.webdriver && /Headless/i.test(navigator.userAgent)),
+          },
+        }),
+      });
+      const result = await response.json().catch(() => null);
+      if (!response.ok || result?.ok !== true) {
+        throw new Error(result?.error || 'Something went wrong sending your request. Please try again.');
       }
-    } catch {
+
+      setMessageType('success');
+      setSubmitMessage('Thanks! Your request has been received. We\'ll get back to you within 24 hours.');
+      setFormData({ name: '', email: '', phone: '', company: '', projectType: '', budget: '', timeline: '', message: '' });
+      setErrors({});
+      resetTurnstile();
+    } catch (error) {
       setMessageType('error');
-      setSubmitMessage('❌ An error occurred. Please try again later.');
+      setSubmitMessage(error.message || 'An error occurred. Please try again later.');
+      resetTurnstile();
     } finally {
       setIsSubmitting(false);
       
@@ -225,6 +287,7 @@ const ProjectDiscussion = () => {
                   onChange={handleChange}
                   onBlur={handleBlur}
                   required
+                  maxLength={100}
                   className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-all outline-none ${
                     errors.name ? 'border-red-500 bg-red-50' : 'border-gray-300'
                   }`}
@@ -245,6 +308,7 @@ const ProjectDiscussion = () => {
                   onChange={handleChange}
                   onBlur={handleBlur}
                   required
+                  maxLength={254}
                   className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-all outline-none ${
                     errors.email ? 'border-red-500 bg-red-50' : 'border-gray-300'
                   }`}
@@ -267,6 +331,7 @@ const ProjectDiscussion = () => {
                   value={formData.phone}
                   onChange={handleChange}
                   onBlur={handleBlur}
+                  maxLength={40}
                   className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-all outline-none ${
                     errors.phone ? 'border-red-500 bg-red-50' : 'border-gray-300'
                   }`}
@@ -285,6 +350,7 @@ const ProjectDiscussion = () => {
                   name="company"
                   value={formData.company}
                   onChange={handleChange}
+                  maxLength={150}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-all outline-none"
                   placeholder="Company Inc."
                 />
@@ -387,11 +453,17 @@ const ProjectDiscussion = () => {
               </p>
             </div>
 
+            {/* Cloudflare Turnstile verification */}
+            <div>
+              <div ref={turnstileContainer} style={{ transform: 'scale(1.05)', transformOrigin: '0 0' }} />
+              {turnstileError && <p className="mt-2 text-sm text-red-600" role="alert">{turnstileError}</p>}
+            </div>
+
             {/* Submit Button */}
             <div className="flex justify-center pt-4">
               <button
                 type="submit"
-                disabled={isSubmitting}
+                disabled={isSubmitting || !turnstileReady || !turnstileToken}
                 className="px-12 py-4 sm:px-16 sm:py-5 bg-gradient-to-r from-orange-400 to-orange-600 text-white font-bold text-lg rounded-lg hover:scale-105 hover:shadow-xl transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-orange-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:hover:shadow-none"
               >
                 {isSubmitting ? (
@@ -400,7 +472,7 @@ const ProjectDiscussion = () => {
                       <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                       <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                     </svg>
-                    Sending Email...
+                    Sending...
                   </span>
                 ) : (
                   'Send Message'
@@ -415,11 +487,20 @@ const ProjectDiscussion = () => {
                   ? 'bg-green-50 border-green-200' 
                   : 'bg-red-50 border-red-200'
               }`}>
-                <p className={`font-medium ${
+                <div className={`flex items-center justify-center gap-2 font-medium ${
                   messageType === 'success' ? 'text-green-700' : 'text-red-700'
                 }`}>
-                  {submitMessage}
-                </p>
+                  {messageType === 'success' ? (
+                    <svg className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  ) : (
+                    <svg className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  )}
+                  <p>{submitMessage}</p>
+                </div>
               </div>
             )}
           </form>
@@ -428,8 +509,8 @@ const ProjectDiscussion = () => {
         {/* Contact Info Section */}
         <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 text-center border border-gray-100">
-            <div className="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-orange-100 to-orange-200 rounded-full flex items-center justify-center">
-              <svg className="w-8 h-8 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className="w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+              <svg className="w-8 h-8 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
               </svg>
             </div>
@@ -438,8 +519,8 @@ const ProjectDiscussion = () => {
           </div>
 
           <Link to="/discovery-call" className="block bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 text-center border border-gray-100">
-            <div className="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-orange-100 to-orange-200 rounded-full flex items-center justify-center">
-              <svg className="w-8 h-8 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className="w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+              <svg className="w-8 h-8 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
               </svg>
             </div>
@@ -448,8 +529,8 @@ const ProjectDiscussion = () => {
           </Link>
 
           <div className="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 text-center border border-gray-100">
-            <div className="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-orange-100 to-orange-200 rounded-full flex items-center justify-center">
-              <svg className="w-8 h-8 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className="w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+              <svg className="w-8 h-8 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
               </svg>
