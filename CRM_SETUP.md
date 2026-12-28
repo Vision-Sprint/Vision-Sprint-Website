@@ -1,6 +1,7 @@
 # CRM setup (Supabase)
 
-The CRM lives at `/crm`. Data, logins, invoice PDFs and website enquiries are stored in Supabase.
+The CRM lives at `/crm`. CRM data, logins and invoice PDFs use Supabase. Public website enquiries
+are handled separately by the Cloudflare Worker and Google Apps Script endpoint below.
 
 ## 1. Create the project
 
@@ -27,9 +28,47 @@ VITE_SUPABASE_URL=...
 VITE_SUPABASE_ANON_KEY=...
 ```
 
-Then redeploy (Deployments → Retry deployment, or push a commit): Vite bakes these in at build time, so a rebuild is required. Never use the `service_role` key in the website.
+Then redeploy (Deployments → Retry deployment, or push a commit): Vite bakes these in at build time, so a rebuild is required. Never use the `service_role` key in the website. These values remain needed by the CRM even though public enquiry submissions no longer insert into Supabase.
 
-## 4. Make yourself CEO
+## 4. Website enquiry endpoint and Turnstile
+
+Website enquiries are handled by the Cloudflare Worker in `worker.js` at `POST /api/enquiry`.
+It verifies Turnstile server-side, then forwards the sanitized enquiry to the Google Apps Script
+Web App. Set the **public** Turnstile site key as a Vite build variable in local `.env.local` and
+Cloudflare's build environment:
+
+```
+VITE_TURNSTILE_SITE_KEY=0x...
+```
+
+Set these three values as Worker secrets in the same Cloudflare account/environment as the
+deployed website; do not add them to `wrangler.toml`, `.env` files, or frontend code:
+
+```
+wrangler secret put TURNSTILE_SECRET
+wrangler secret put SHARED_SECRET
+wrangler secret put APPS_SCRIPT_URL
+```
+
+`SHARED_SECRET` must match the value configured in the Apps Script project's Script Properties.
+`APPS_SCRIPT_URL` is the deployed Web App `/exec` URL. The Apps Script endpoint must accept the
+JSON forwarded as `text/plain;charset=utf-8` and return JSON `{ "status": "success" }` after
+processing it; otherwise the Worker reports an upstream failure. The Worker validates Turnstile's
+`action` as `enquiry` and requires its verified hostname to match the request hostname. Add the
+site's production and preview hostnames to the existing Turnstile widget as appropriate.
+
+The form submits `name`, `email`, `company`, `projectDetails`, `phone`, `projectType`, `budget`,
+`timeline`, `website`, and `turnstileToken`. The honeypot is silently accepted but not forwarded.
+Deploy the Worker with the static assets configuration after setting the secrets. Keep Supabase
+configured if the CRM still uses it for logins and other CRM data; only public website enquiry
+submission is migrated.
+
+For local end-to-end testing, build the static site and run `wrangler dev` with the three Worker
+secrets available in a local ignored `.dev.vars` file (the file must not be committed). Set
+`VITE_TURNSTILE_SITE_KEY` before building. Ensure the Turnstile widget allows the local hostname
+and do not add `localhost` to a production Worker hostname allowlist if you later add one.
+
+## 5. Make yourself CEO
 
 1. **Authentication → Users → Invite user** → your email. Open the email, set your password.
 2. SQL Editor (only needed once, for the first CEO):
@@ -38,7 +77,7 @@ Then redeploy (Deployments → Retry deployment, or push a commit): Vite bakes t
    ```
 3. Sign in at `/crm`.
 
-## 5. Invite the team
+## 6. Invite the team
 
 Dashboard → **Authentication → Users → Invite user**. When they've set a password they appear on the
 CRM **Team** page under "Waiting for a role"; the CEO picks their role there.
@@ -49,12 +88,12 @@ CRM **Team** page under "Waiting for a role"; the CEO picks their role there.
 | COO, CTO | Everything incl. invoices, expenses, tax, settings |
 | CMO, Software Engineer | Leads, outreach, enquiries, calendar, team (no finance) |
 
-## 6. Bring existing data in
+## 7. Bring existing data in
 
 CRM → **Settings → Import file**: your backup or `vision-sprint-leads-import.json`.
 If you used the CRM before it went online, the same page shows **Import data saved in this browser**.
 
-## 7. Reply to enquiries from Gmail
+## 8. Reply to enquiries from Gmail
 
 The **Reply** button on Enquiries sends from the Google account you pick in Google's popup
 (use visionsprintt@gmail.com). It only appears once a Client ID is set.
